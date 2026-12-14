@@ -1,0 +1,20 @@
+### IntelliJ IDEA ###
+.idea/
+out/
+*.iml
+
+### Driver y credenciales ###
+lib/*.jar
+.env
+
+### Eclipse ###
+.classpath
+.project
+.settings/
+bin/
+
+### VS Code ###
+.vscode/
+
+### Mac OS ###
+.DS_Store
