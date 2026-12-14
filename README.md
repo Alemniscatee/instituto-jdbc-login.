@@ -23,8 +23,9 @@ de prueba.
 
 ## Variables de entorno
 
-La clase `conexiones.conectorMySQL` lee `MYSQL_USER` y `MYSQL_PASSWORD`.
-Si no existen, usa `root` / `root`.
+La clase `conexiones.conectorMySQL` lee `MYSQL_USER`, `MYSQL_PASSWORD`,
+`MYSQL_HOST` y `MYSQL_PORT`. Si no existen, usa `root` / `root` en
+`127.0.0.1:3306`.
 
 En IntelliJ: Run > Edit Configurations > Environment variables
 
@@ -65,21 +66,22 @@ El ID del estudiante en "Mis notas" sale de la sesion.
 
 ## Resultados de las pruebas
 
-Estas pruebas estan escritas segun el PDF. Las del menu se ejecutaron sin
-base de datos solo para comprobar que los errores no cierran la aplicacion.
-Las demas no se ejecutaron porque no habia acceso a MySQL en el equipo.
+Pruebas ejecutadas con MySQL 8.0.46 y el script `sql/instituto.sql`.
 
-| Prueba | Resultado esperado | Estado |
-|--------|--------------------|--------|
-| Credenciales incorrectas | "Credenciales incorrectas" | No ejecutada |
-| Profesor registra y consulta notas de Ana y Luis | Las dos notas se muestran | No ejecutada |
-| Ana consulta sus notas | Solo sus notas, la de Luis no aparece | No ejecutada |
-| Nota -1 o 11 | "Calificacion incorrecta" | No ejecutada |
-| Nota NaN | "Calificacion incorrecta" | No ejecutada |
-| ID inexistente | MySQL rechaza por clave foranea | No ejecutada |
-| Nota duplicada | MySQL rechaza la segunda insercion | No ejecutada |
-| Entrada no numerica | "Ingrese un numero valido" y el menu continua | No ejecutada |
-| Cerrar sesion | Permite entrar con otro perfil | No ejecutada |
-| Persistencia | Las notas siguen tras reiniciar | No ejecutada |
-| Error de base de datos | El menu continua | OK |
-| Salir con la opcion 2 | La aplicacion termina | OK |
+| Prueba | Resultado esperado | Resultado |
+|--------|--------------------|-----------|
+| Credenciales incorrectas | "Credenciales incorrectas" | OK |
+| Profesor registra nota 9.50 a Ana y 8.00 a Luis en POO | "Notas registradas: 1" las dos veces | OK |
+| Profesor consulta todas las notas | Ana 9.5 y Luis 8.0 | OK |
+| Ana consulta sus notas | Solo "Programacion Orientada a Objetos \| 9.5" | OK |
+| Luis consulta sus notas | Solo "Programacion Orientada a Objetos \| 8.0" | OK |
+| Nota -1 | "Calificacion incorrecta" | OK |
+| Nota 11 | "Calificacion incorrecta" | OK |
+| Nota NaN | "Calificacion incorrecta" | OK |
+| Nota duplicada para Ana en POO | MySQL rechaza con `Duplicate entry` | OK |
+| ID de estudiante inexistente (99) | MySQL rechaza con error de clave foranea | OK |
+| Entrada no numerica en ID | "Ingrese un numero valido" y el menu continua | OK |
+| Entrada no numerica en nota | "Ingrese un numero valido" y el menu continua | OK |
+| Opcion de menu inexistente | "Opcion incorrecta" | OK |
+| Cerrar sesion | Permite entrar con ana y luego con luis | OK |
+| Persistencia | Las notas siguen en MySQL tras cerrar Java | OK |

@@ -5,7 +5,8 @@ import java.sql.DriverManager;
 import java.sql.SQLException;
 
 public class conectorMySQL {
-    private String url = "jdbc:mysql://127.0.0.1:3306/instituto";
+    private String url = "jdbc:mysql://" + obtener("MYSQL_HOST", "127.0.0.1") +
+            ":" + obtener("MYSQL_PORT", "3306") + "/instituto";
     // Credenciales por variables de entorno (Run > Edit Configurations > Environment variables).
     private String usuario = obtener("MYSQL_USER", "root");
     private String contrasena = obtener("MYSQL_PASSWORD", "root");
